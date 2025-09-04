@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shane-E-Harina Committee</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #e8f5e9, #ffffff);
+      overflow-x: hidden;
+    }
+
+    /* Splash screen */
+    #splash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #2e7d32;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 9999;
+      color: white;
+      text-align: center;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    #splash h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      animation: zoomIn 2s ease-in-out infinite alternate;
+    }
+
+    #splash button {
+      padding: 12px 24px;
+      background: #ffffff;
+      color: #2e7d32;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    /* Heading */
+    h1 {
+      background: #2e7d32;
+      color: white;
+      margin: 0;
+      padding: 15px;
+      font-size: 24px;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 1s ease;
+    }
+
+    h2, p, .banner, .photo-row, .share-btn {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+    }
+
+    /* Banner */
+    .banner {
+      width: 250px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    /* Photo Rows */
+    .photo-row {
+      display: flex;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+
+    .photo-row img {
+      width: 120px;
+      height: 120px;
+      margin: 0 10px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #2e7d32;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    /* Animations */
+    @keyframes moveRightToLeft {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    @keyframes moveLeftToRight {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .row1 { display: inline-flex; animation: moveRightToLeft 18s linear infinite; }
+    .row2 { display: inline-flex; animation: moveLeftToRight 20s linear infinite; }
+    .row3 { display: inline-flex; animation: moveRightToLeft 22s linear infinite; }
+
+    /* Share button */
+    .share-btn {
+      margin: 25px 0;
+    }
+
+    .share-btn img {
+      width: 60px;
+      cursor: pointer;
+    }
+
+    /* Falling items */
+    .falling {
+      position: fixed;
+      top: -50px;
+      font-size: 22px;
+      animation: fall linear infinite;
+      z-index: 1000;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0.9; }
+    }
+
+    /* Keyframes */
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes zoomIn { from {transform:scale(1);} to {transform:scale(1.1);} }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
+  </style>
+</head>
+<body>
+
+  <!-- Splash screen -->
+  <div id="splash">
+    <h1>Welcome to Shane-E-Harina Committee</h1>
+    <button onclick="startCelebration()">Tap to Start</button>
+  </div>
+
+  <!-- Title -->
+  <h1 id="title">SHANE-E-HARINA COMMITTEE</h1>
+
+  <!-- Banner -->
+  <img src="banner.png" alt="Banner" class="banner">
+
+  <!-- Rabi ul Awwal Text -->
+  <h2>12 RABI-UL-AWWAL MUBARAK</h2>
+  <p>Is mubarak din par ek dusre ko mohabbat, barkat aur aman ka paigham dete hain. 
+     Aaiye hum sab milkar Nabi ﷺ ki sunnat par amal karein aur ek dusre ke liye dua karein.</p>
+
+  <!-- Row 1 -->
+  <div class="photo-row">
+    <div class="row1">
+      <img src="img1.png"><img src="img2.png"><img src="img3.png"><img src="img4.png">
+      <img src="img5.png"><img src="img6.png"><img src="img7.png"><img src="img8.png">
+      <img src="img9.png"><img src="img10.png">
+    </div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="photo-row">
+    <div class="row2">
+      <img src="img11.png"><img src="img12.png"><img src="img13.png"><img src="img14.png">
+      <img src="img15.png"><img src="img16.png"><img src="img17.png"><img src="img18.png">
+      <img src="img19.png">
+    </div>
+  </div>
+
+  <!-- Row 3 -->
+  <div class="photo-row">
+    <div class="row3">
+      <img src="img20.png"><img src="img21.png"><img src="img22.png"><img src="img23.png">
+      <img src="img24.png"><img src="img25.png"><img src="img26.png"><img src="img27.png">
+      <img src="img28.png">
+    </div>
+  </div>
+
+  <!-- Share Button -->
+  <div class="share-btn">
+    <a id="whatsappLink" href="#" target="_blank">
+      <img src="whatsapp.png" alt="Share on WhatsApp">
+    </a>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" src="music.mp3" loop></audio>
+
+  <script>
+    function startCelebration() {
+      // Splash fade out
+      let splash = document.getElementById("splash");
+      splash.style.transition = "opacity 1s ease";
+      splash.style.opacity = "0";
+      setTimeout(() => splash.style.display = "none", 1000);
+
+      // Music play
+      document.getElementById("bg-music").play();
+
+      // WhatsApp link
+      let msg = "Shane-E-Harina Committee ki taraf se 12 Rabi-ul-Awwal Mubarak ho 🎉";
+      document.getElementById("whatsappLink").href =
+        "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg);
+
+      // Sequential element reveal
+      let elements = document.querySelectorAll("#title, .banner, h2, p, .photo-row, .share-btn");
+      elements.forEach((el, i) => {
+        setTimeout(() => {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+        }, 800 * (i+1));
+      });
+
+      // Falling effects
+      setInterval(() => {
+        let elem = document.createElement("div");
+        elem.className = "falling";
+        elem.innerText = randomSymbol();
+        elem.style.left = Math.random() * 100 + "vw";
+        elem.style.animationDuration = (3 + Math.random() * 4) + "s";
+        document.body.appendChild(elem);
+        setTimeout(() => elem.remove(), 7000);
+      }, 500);
+    }
+
+    function randomSymbol() {
+      const items = ["🎈", "🌸", "💮", "🎉", "✨"];
+      return items[Math.floor(Math.random() * items.length)];
+    }
+  </script>
+
+</body>
+</html>
